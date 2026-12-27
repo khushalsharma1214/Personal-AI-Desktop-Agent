@@ -4,9 +4,9 @@ A local-first, security-conscious **Personal AI Desktop Agent** for Windows buil
 
 ## Key Features
 
-- **AI Command Center (`ChatView`)** – Natural language & voice interaction (Browser Web Speech API STT + TTS), multi-step tool execution traces, persistent conversation history, and inline **Approve / Reject confirmation cards**.
+- **AI Command Center (`ChatView`)** – Natural language & voice interaction (Browser Web Speech API STT with live interim transcript, mic permission pre-check & clear diagnostics + TTS), multi-step tool execution traces, persistent conversation history, and inline **Approve / Reject confirmation cards**.
 - **Hybrid AI Router** – `auto` mode prefers local **Ollama**, falls back to **OpenAI API**, and seamlessly uses the built-in **Offline Rule Planner** when no API key or local server is active (zero setup needed to start testing!).
-- **Windows Desktop Automation** – Allowlisted application launching/closing (`shell=False`), Win32 window enumeration & focusing, plus optional `pyautogui`/`pywinauto` typing, hotkeys, and mouse control.
+- **Windows Desktop Automation** – Automatic Desktop & Start Menu app discovery (`app_discovery.py`, fuzzy launch matching, search & **Rescan PC Apps** button) plus built-in allowlisted apps (`shell=False` / `os.startfile`), Win32 window enumeration & focusing, and optional `pyautogui`/`pywinauto` typing, hotkeys, and mouse control.
 - **Smart Email & Calendar Intelligence** – Gmail & Google Calendar OAuth adapters with priority categorization (`HIGH`/`MEDIUM`/`NORMAL`/`LOW`), deadline & action-item extraction, meeting detection, reply draft composer, and clearly-labeled **DEMO DATA** mode until OAuth is configured.
 - **Sandboxed File Management** – Search, browse, create folders/documents, PDF preview (with `pypdf`), and categorized file organization strictly restricted to approved directories.
 - **Memory, Workflows & Scheduler** – SQLite-backed preferences, frequent app stats, multi-step workflow runner (`Prepare My Day`, `Start Coding Session`, `Preview Workspace Cleanup`), background recurring tasks, and full permission audit log.
@@ -14,7 +14,7 @@ A local-first, security-conscious **Personal AI Desktop Agent** for Windows buil
 ## Security Model
 
 - **No arbitrary terminal command execution** – There is no shell/eval tool exposed to the LLM, and unsafe shell intent is blocked at the security gate.
-- **Allowlisted apps only** – Launching/closing apps validates against `approved_apps` and rejects restricted binaries (`cmd`, `powershell`, `regedit`, `diskpart`, etc.).
+- **Safe app access** – Launches built-in and discovered Desktop/Start Menu apps safely via `shell=False` / `os.startfile` while strictly blocking restricted shell/admin tools (`cmd`, `powershell`, `anaconda prompt`, `regedit`, `diskpart`, `administrative tools`, etc.).
 - **Path sandboxing** – Every file operation resolves symlinks/`..` and enforces containment inside `approved_dirs`.
 - **Human-in-the-loop confirmations** – Sending emails, deleting/moving/renaming files, organizing folders, closing apps, desktop input, form filling, and calendar event creation require explicit approval.
 - **Secret masking** – API keys are never returned raw to the frontend and use the OS keyring when `keyring` is installed.
@@ -30,7 +30,7 @@ Desktop Agent/
 │   ├── llm/                 # OpenAI, Ollama, Hybrid Router & Offline Planner
 │   ├── security/            # Permission policy, path sandbox, confirmations, secrets
 │   ├── memory/store.py      # SQLite persistent memory & audit log
-│   ├── tools/               # Desktop, files, browser, email, calendar, system info
+│   ├── tools/               # Desktop, app discovery, files, browser, email, calendar, system info
 │   ├── voice/service.py     # Optional Whisper / Edge-TTS / pyttsx3 adapters
 │   └── automation/          # Background recurring task scheduler
 ├── frontend/                # React + Vite dark command-center UI
