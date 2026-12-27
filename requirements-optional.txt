@@ -1,0 +1,30 @@
+# Optional dependencies for full hardware/cloud integrations
+# Install individually as you enable each phase:
+
+# Phase 2 – Enhanced Desktop Automation
+# pyautogui>=0.9.54
+# pywinauto>=0.6.8
+# pyperclip>=1.9.0
+
+# Phase 3 – Local Voice Processing
+# openai-whisper>=20231117
+# edge-tts>=6.1.12
+# pyttsx3>=2.90
+# SoundDevice>=0.4.7
+
+# Phase 4 & 8 – Google Gmail & Calendar OAuth
+# google-api-python-client>=2.149.0
+# google-auth-httplib2>=0.2.0
+# google-auth-oauthlib>=1.2.1
+
+# Phase 5 – Browser Automation
+# playwright>=1.48.0   (then run: playwright install chromium)
+
+# Phase 6 – PDF Text Extraction
+# pypdf>=5.0.0
+
+# Phase 7 – Secure OS Keyring for API Keys
+# keyring>=25.4.0
+
+# Testing
+# pytest>=8.3.0
